@@ -18,7 +18,7 @@ Sambaad is a mobile communication application built using React Native (Expo), N
 - JWT Authentication
 
 ## Project Structure
-
+```text
 sambaad/
 │
 ├── frontend/
@@ -38,7 +38,7 @@ sambaad/
 │
 ├── .gitignore
 └── README.md
-
+```
 
 ## Prerequisites
 
