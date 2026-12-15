@@ -117,17 +117,12 @@ Install dependencies:
 ```bash
 npm install
 ```
-
-Create a `.env` file if your frontend uses environment variables.
-
-Configure your backend API URL according to your network setup.
-
-For example:
-
-```env
-EXPO_PUBLIC_API_URL=http://YOUR_COMPUTER_IP:5000
+```bash 
+npx expo install @expo/vector-icons
 ```
-
+```bash
+npx expo install @react-native-async-storage/async-storage
+```
 Start the Expo development server:
 
 ```bash
