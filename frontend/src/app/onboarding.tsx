@@ -14,19 +14,19 @@ const { width } = Dimensions.get("window");
 
 const slides = [
   {
-    emoji: "🏘️",
+    emoji: "",
     title: "Connect with your community",
     description:
       "Discover your neighborhood and connect with people around you.",
   },
   {
-    emoji: "📢",
+    emoji: "",
     title: "Raise your voice",
     description:
       "Share local problems and bring important concerns to attention.",
   },
   {
-    emoji: "🌱",
+    emoji: "",
     title: "Create real change",
     description:
       "Work together to build a safer, cleaner and better community.",

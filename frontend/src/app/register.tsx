@@ -24,6 +24,7 @@ export default function RegisterScreen() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [role, setRole] = useState<"citizen" | "authority">("citizen");
 
   const handleRegister = () => {
     if (
@@ -36,7 +37,10 @@ export default function RegisterScreen() {
       Alert.alert("Missing fields", "Please fill in all fields.");
       return;
     }
-
+    Alert.alert(
+  "Registration UI ready",
+  `You selected ${role === "citizen" ? "Citizen" : "Authority"} registration.`
+  );
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
       Alert.alert("Invalid email", "Please enter a valid email address.");
       return;
@@ -47,13 +51,21 @@ export default function RegisterScreen() {
       return;
     }
 
-    if (password.length < 8) {
-      Alert.alert(
-        "Weak password",
-        "Password must contain at least 8 characters."
-      );
-      return;
-    }
+   if (password.length <= 8) {
+  Alert.alert(
+    "Weak Password",
+    "Password must contain more than 8 characters."
+  );
+  return;
+}
+
+if (!/[!@#$%^&*(),.?":{}|<>_\-+=/\\[\]~`;' ]/.test(password)) {
+  Alert.alert(
+    "Weak Password",
+    "Password must contain at least one special character."
+  );
+  return;
+}
 
     if (password !== confirmPassword) {
       Alert.alert("Password mismatch", "Your passwords do not match.");
@@ -89,19 +101,93 @@ export default function RegisterScreen() {
           <Text style={styles.subtitle}>
             Join your community and make your voice heard.
           </Text>
+             <Text style={styles.label}>Register As</Text>
 
-          <Text style={styles.label}>Full Name</Text>
-          <View style={styles.inputContainer}>
-            <Ionicons name="person-outline" size={20} color="#8B78A8" />
-            <TextInput
-              style={styles.input}
-              placeholder="Enter your full name"
-              placeholderTextColor="#A99CB9"
-              value={name}
-              onChangeText={setName}
-              autoCapitalize="words"
-            />
-          </View>
+<View style={styles.roleContainer}>
+  <Pressable
+    style={[
+      styles.roleCard,
+      role === "citizen" && styles.selectedRoleCard,
+    ]}
+    onPress={() => setRole("citizen")}
+  >
+    <Ionicons
+      name="people-outline"
+      size={27}
+      color={role === "citizen" ? "#7041B9" : "#8B78A8"}
+    />
+
+    <Text
+      style={[
+        styles.roleTitle,
+        role === "citizen" && styles.selectedRoleText,
+      ]}
+    >
+      Citizen
+    </Text>
+
+    <Text style={styles.roleDescription}>
+      Report issues and connect with your community.
+    </Text>
+
+    {role === "citizen" && (
+      <Ionicons
+        name="checkmark-circle"
+        size={20}
+        color="#7041B9"
+        style={styles.checkIcon}
+      />
+    )}
+  </Pressable>
+
+  <Pressable
+    style={[
+      styles.roleCard,
+      role === "authority" && styles.selectedRoleCard,
+    ]}
+    onPress={() => setRole("authority")}
+  >
+    <Ionicons
+      name="business-outline"
+      size={27}
+      color={role === "authority" ? "#7041B9" : "#8B78A8"}
+    />
+
+    <Text
+      style={[
+        styles.roleTitle,
+        role === "authority" && styles.selectedRoleText,
+      ]}
+    >
+      Authority
+    </Text>
+
+    <Text style={styles.roleDescription}>
+      Manage reports and respond to citizens.
+    </Text>
+
+    {role === "authority" && (
+      <Ionicons
+        name="checkmark-circle"
+        size={20}
+        color="#7041B9"
+        style={styles.checkIcon}
+      />
+    )}
+  </Pressable>
+</View>
+
+         <TextInput
+        style={styles.input}
+        placeholder="Enter your full name"
+        placeholderTextColor="#A99CB9"
+        value={name}
+        onChangeText={(text) => {
+        const filteredText = text.replace(/[^a-zA-Z\s]/g, "");
+        setName(filteredText);
+        }}
+        autoCapitalize="words"
+        />
 
           <Text style={styles.label}>Email Address</Text>
           <View style={styles.inputContainer}>
@@ -150,7 +236,13 @@ export default function RegisterScreen() {
                 color="#8B78A8"
               />
             </Pressable>
+            
           </View>
+          <Text style={styles.passwordHint}>
+          Password must contain:
+          {"\n"}• More than 8 characters
+          {"\n"}• At least one special character (!@#$%)
+          </Text>
 
           <Text style={styles.label}>Confirm Password</Text>
           <View style={styles.inputContainer}>
@@ -249,6 +341,51 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     marginBottom: 25,
   },
+  roleContainer: {
+  flexDirection: "row",
+  gap: 12,
+  marginBottom: 20,
+},
+
+roleCard: {
+  flex: 1,
+  backgroundColor: "#FFFFFF",
+  borderWidth: 1.5,
+  borderColor: "#E8DFF1",
+  borderRadius: 14,
+  padding: 14,
+  minHeight: 145,
+  position: "relative",
+},
+
+selectedRoleCard: {
+  borderColor: "#7041B9",
+  backgroundColor: "#F2ECFA",
+},
+
+roleTitle: {
+  fontSize: 15,
+  fontWeight: "700",
+  color: "#39264F",
+  marginTop: 10,
+  marginBottom: 5,
+},
+
+selectedRoleText: {
+  color: "#7041B9",
+},
+
+roleDescription: {
+  fontSize: 11,
+  lineHeight: 16,
+  color: "#8B8098",
+},
+
+checkIcon: {
+  position: "absolute",
+  top: 10,
+  right: 10,
+},
   label: {
     fontSize: 14,
     fontWeight: "600",
@@ -271,6 +408,12 @@ const styles = StyleSheet.create({
     marginLeft: 11,
     fontSize: 14,
     color: "#28143D",
+  },
+  passwordHint: {
+    color: "#8B8098",
+    fontSize: 12,
+    lineHeight: 18,
+    marginBottom: 17,
   },
   registerButton: {
     height: 55,
