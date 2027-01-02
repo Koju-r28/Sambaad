@@ -7,11 +7,11 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   useEffect(() => {
-    async function prepare() {
+    const hideSplash = async () => {
       await SplashScreen.hideAsync();
-    }
+    };
 
-    prepare();
+    hideSplash();
   }, []);
 
   return (
